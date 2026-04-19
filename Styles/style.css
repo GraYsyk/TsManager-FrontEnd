@@ -1,0 +1,56 @@
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+}
+
+body.dark {
+  --bg: #1a1a1a;
+  --text: #ffffff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 4000px;
+}
+
+.theme-switch-btn {
+  position: fixed;
+  background-color: white;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  left: 10px;
+  bottom: 10px;
+  box-shadow: -1px 2px 5px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.05s ease;
+}
+
+.theme-switch-btn.dark {
+  background-color: #333;
+}
+
+.theme-switch-btn svg {
+  padding: 5px;
+  width: 30px;
+  height: 30px;
+}
+
+.theme-switch-btn:hover {
+  background-color: #ebebeb;
+}
+
+.theme-switch-btn:active {
+  background-color: #e6e6e6;
+}
+
+.theme-switch-btn:hover {
+  background-color: #ebebeb;
+}
+.theme-switch-btn.dark:hover {
+  background-color: #969696;
+}
+.theme-switch-btn.dark:active {
+  background-color: #c0c0c0;
+}
