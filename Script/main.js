@@ -1,5 +1,6 @@
-import {toggleTheme} from '../Script/util/themes.js';
+import {toggleTheme, loadTheme} from '../Script/util/themes.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadTheme();
   toggleTheme();
 });
