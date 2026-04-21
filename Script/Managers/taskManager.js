@@ -1,12 +1,17 @@
 import { getTasks } from "../API/tasksAPI.js";
 
-export async function renderTasks(){
+export async function renderTasks(tasks){
   let taskHTML = ``;
   let tagHTML = ``;
 
-  const tasks = await getTasks();
+  if(tasks === null) {
+    tasks = await getTasks();
+  }
 
-  tasks.content.forEach(task => {
+  const taskList = Array.isArray(tasks) ? tasks : tasks.content;
+  const pageNumber = Array.isArray(tasks) ? 0 : tasks.pageable?.pageNumber ?? 0;
+
+  taskList.forEach(task => {
     taskHTML += `
       <div ${task.completed ? 'class="task done"' : 'class="task"'} data-taskId="${task.id}" data-taskMarked="${task.completed}">
         <div class="task-info">
@@ -43,5 +48,5 @@ export async function renderTasks(){
   });
   document.querySelector('.task-list').innerHTML = taskHTML;
 
-  document.querySelector('.page-num').textContent = tasks.pageable.pageNumber;
+  document.querySelector('.page-num').textContent = pageNumber;
 }

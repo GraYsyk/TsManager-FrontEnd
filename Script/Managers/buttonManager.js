@@ -1,8 +1,13 @@
-import {markDone, createTask, deleteTask, editTask} from '../API/tasksAPI.js';
+import {getTasks, markDone, createTask, deleteTask, editTask, getSearch} from '../API/tasksAPI.js';
 import {renderTasks} from '../Managers/taskManager.js';
 
 export function initListeners(){
 
+  let pageNum = 0;
+  const prevPage = document.querySelector('.prev-page-btn'); 
+  const nextPage = document.querySelector('.next-page-btn');
+
+  const searchInput = document.querySelector('.search');
   const createBtn = document.querySelector('.create-task-btn');
   const modalBg = document.querySelector('.create-modal-bg');
   const submitBtn = document.querySelector('.create-submit-btn');
@@ -20,6 +25,19 @@ export function initListeners(){
     clearInput();
 
     modalBg.classList.toggle('active');
+  });
+
+  nextPage.addEventListener('click', async () => {
+    pageNum++;
+    const data = await getTasks(pageNum);
+    renderTasks(data);
+  });
+
+  prevPage.addEventListener('click', async () => {
+    if(pageNum <= 0) return;
+    pageNum--;
+    const data = await getTasks(pageNum);
+    renderTasks(data);
   });
 
   modalBg.addEventListener('click', (e) => {
@@ -40,10 +58,15 @@ export function initListeners(){
       await createTask(name, desc, tags);
     }
 
-    await renderTasks();
+    await renderTasks(null);
     modalBg.classList.toggle('active');
 
     clearInput();
+  });
+
+  searchInput.addEventListener('input', async () => {
+    const data = await getSearch(searchInput.value);
+    renderTasks(data);
   });
 
   document.querySelector('.task-list').addEventListener('click', async (e) => {
@@ -58,13 +81,13 @@ export function initListeners(){
     const name = container.querySelector('.task-name').textContent;
 
     await markDone(id, name);
-    await renderTasks();
+    await renderTasks(null);
   }
 
   if (removeBtn) {
     const id = removeBtn.closest('.task').dataset.taskid;
     await deleteTask(id);
-    await renderTasks();
+    await renderTasks(null);
   }
 
   if (editBtn) {

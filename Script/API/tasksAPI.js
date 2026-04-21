@@ -4,6 +4,12 @@ export async function getTasks(page = 0, size = 10){
   return data;
 }
 
+export async function getSearch(searchValue) {
+  const response = await fetch(`http://localhost:8080/tasks/search?value=${searchValue}`);
+  const data = await response.json();
+  return data;
+}
+
 export async function markDone(id, name) {
   const response = await fetch(`http://localhost:8080/tasks/${id}`, {
     method: 'PATCH',
